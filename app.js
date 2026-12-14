@@ -1,4 +1,3 @@
-// Беттерді басқару
 const gamePage = document.getElementById("gamePage");
 const pageTitle = document.getElementById("pageTitle");
 const pageText = document.getElementById("pageText");
@@ -9,49 +8,55 @@ function goHome() {
     document.querySelector(".game-screen").style.display = "block";
 }
 
-// Жаңа бетті ашу
+// Ортақ бет ашу
 function openPage(title, text) {
     document.querySelector(".game-screen").style.display = "none";
-
     gamePage.style.display = "block";
 
     pageTitle.textContent = title;
     pageText.textContent = text;
+
+    const oldImage = document.getElementById("rulesImage");
+    if (oldImage) oldImage.remove();
 }
 
-// 1. ОЙЫНДЫ БАСТАУ
+// ОЙЫНДЫ БАСТАУ
 function startGame() {
     openPage(
         "ОЙЫНҒА ҚОШ КЕЛДІҢ!",
-        "Ойын бөлмесіне қосылу үшін келесі кезеңді күтіңіз."
+        "Ойынға қосылу бөлімі келесі кезеңде жасалады."
     );
 }
 
-// 2. ОЙЫН ЕРЕЖЕСІ
+// ОЙЫН ЕРЕЖЕСІ
 function showRules() {
-    openPage(
-        "ОЙЫН ЕРЕЖЕСІ",
-        "Ойында 10 оқушы қатысады. 2 мафия, 1 детектив, 1 дәрігер және 6 бейбіт тұрғын болады. Ойын кезеңдерін мұғалім басқарады."
-    );
+    openPage("ОЙЫН ЕРЕЖЕСІ", "");
+
+    pageText.style.display = "none";
+
+    const img = document.createElement("img");
+    img.id = "rulesImage";
+    img.src = "1FF95EF3-B66E-44BB-B4AA-6378D01574E8.png";
+    img.alt = "Математикалық мафия ойын ережесі";
+
+    img.style.width = "100%";
+    img.style.maxWidth = "1200px";
+    img.style.display = "block";
+    img.style.margin = "20px auto";
+    img.style.borderRadius = "12px";
+
+    gamePage.appendChild(img);
 }
 
-// 3. МҰҒАЛІМ ПАНЕЛІ
+// МҰҒАЛІМ ПАНЕЛІ
 function teacherPanel() {
     openPage(
         "МҰҒАЛІМ ПАНЕЛІ",
-        "Бұл бөлімде мұғалім ойын бөлмесін құрады, QR-код шығарады және ойын барысын басқарады."
+        "Ойын басқару панелі келесі кезеңде жасалады."
     );
 }
 
-// 4. ДЫБЫС БАТЫРМАСЫ
-let soundEnabled = true;
-
+// ДЫБЫС
 function toggleSound() {
-    soundEnabled = !soundEnabled;
-
-    alert(
-        soundEnabled
-        ? "Дыбыс қосылды"
-        : "Дыбыс өшірілді"
-    );
+    alert("Дыбыс функциясын келесі кезеңде қосамыз.");
 }
