@@ -74,10 +74,98 @@ function openPage(title, text) {
 // ===================================
 
 function startGame() {
-    openPage(
-        "ОЙЫНҒА ҚОШ КЕЛДІҢ!",
-        "Ойынға қосылу бөлімі келесі кезеңде жасалады."
-    );
+    openPage("ОЙЫНҒА ҚОСЫЛУ", "");
+
+    pageText.style.display = "none";
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "joinGameWrapper";
+    wrapper.style.maxWidth = "450px";
+    wrapper.style.margin = "30px auto";
+    wrapper.style.padding = "25px";
+    wrapper.style.background = "#101a35";
+    wrapper.style.borderRadius = "15px";
+    wrapper.style.color = "white";
+
+    wrapper.innerHTML = `
+        <h2>🎮 МАТЕМАТИКАЛЫҚ МАФИЯ</h2>
+        <p>Ойын бөлмесіне қосылу</p>
+
+        <input
+            id="roomCodeInput"
+            type="text"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="6 таңбалы код"
+            style="width:90%;padding:14px;margin:10px 0;font-size:20px;text-align:center;"
+        >
+
+        <input
+            id="playerNameInput"
+            type="text"
+            maxlength="30"
+            placeholder="Есіміңді енгіз"
+            style="width:90%;padding:14px;margin:10px 0;font-size:18px;"
+        >
+
+        <button
+            id="joinButton"
+            style="padding:14px 25px;font-size:18px;cursor:pointer;"
+        >
+            ОЙЫНҒА ҚОСЫЛУ
+        </button>
+
+        <p id="joinMessage"></p>
+    `;
+
+    gamePage.appendChild(wrapper);
+
+    document.getElementById("joinButton").onclick = async function() {
+        const code = document.getElementById("roomCodeInput").value.trim();
+        const name = document.getElementById("playerNameInput").value.trim();
+        const message = document.getElementById("joinMessage");
+        const button = document.getElementById("joinButton");
+
+        if (!/^\d{6}$/.test(code)) {
+            message.textContent = "6 таңбалы кодты дұрыс енгіз!";
+            return;
+        }
+
+        if (name.length < 2) {
+            message.textContent = "Есіміңді дұрыс енгіз!";
+            return;
+        }
+
+        button.disabled = true;
+        message.textContent = "Бөлмеге қосылып жатырсың...";
+
+        try {
+            const { data, error } = await supabaseClient.rpc(
+                "join_game_room",
+                {
+                    p_room_code: code,
+                    p_player_name: name
+                }
+            );
+
+            if (error) throw error;
+
+            const player = Array.isArray(data) ? data[0] : data;
+
+            if (!player) {
+                throw new Error("Қосылу нәтижесі алынбады");
+            }
+
+            message.textContent =
+                "Сәтті қосылдың! Мұғалім ойынды бастағанша күт.";
+
+            button.textContent = "ҚОСЫЛДЫ";
+
+        } catch (error) {
+            message.textContent = "Қате: " + error.message;
+            button.disabled = false;
+        }
+    };
 }
 
 // ===================================
