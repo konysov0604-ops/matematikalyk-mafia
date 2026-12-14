@@ -66,13 +66,29 @@ function showRules() {
     wrapper.appendChild(homeButton);
     gamePage.appendChild(wrapper);
 }
-
 function teacherPanel() {
-    openPage(
-        "МҰҒАЛІМ ПАНЕЛІ",
-        "Ойын басқару панелі келесі кезеңде жасалады."
-    );
+    openPage("МҰҒАЛІМ ПАНЕЛІ", "");
+
+    pageTitle.style.display = "none";
+    pageText.style.display = "none";
+    gamePage.querySelector("button").style.display = "none";
+
+    const oldImage = document.getElementById("teacherImage");
+    if (oldImage) oldImage.remove();
+
+    const img = document.createElement("img");
+    img.id = "teacherImage";
+    img.src = "BD228651-CA1A-46E3-BDCB-16FB03E182BF.png";
+    img.alt = "Мұғалім панелі";
+    img.style.width = "100%";
+    img.style.maxWidth = "1600px";
+    img.style.display = "block";
+    img.style.margin = "0 auto";
+    img.style.borderRadius = "12px";
+
+    gamePage.appendChild(img);
 }
+
 
 function toggleSound() {
     alert("Дыбыс функциясын келесі кезеңде қосамыз.");
