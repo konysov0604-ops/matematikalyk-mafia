@@ -3,46 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>МАТЕМАТИКАЛЫҚ МАФИЯ</title>
+    <title>Математикалық мафия</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <div class="logo">♟ MATH<span>MAFIA</span></div>
-    <div class="class-name">6-СЫНЫП · ИНТЕЛЛЕКТУАЛДЫҚ ОЙЫН</div>
-</header>
+<div class="game-screen">
 
-<main>
-    <section class="hero">
-        <div class="eyebrow">ЛОГИКА · СТРАТЕГИЯ · МАТЕМАТИКА</div>
+    <img
+        src="110488A2-A14A-4533-81CE-2B589642CC31.png"
+        class="background"
+        alt="Математикалық мафия"
+    >
 
-        <h1>
-            МАТЕМАТИКАЛЫҚ<br>
-            <span>МАФИЯ</span>
-        </h1>
+    <!-- Дыбыс батырмасы -->
+    <button class="hotspot sound"
+        onclick="toggleSound()"
+        aria-label="Дыбысты қосу немесе өшіру">
+    </button>
 
-        <h3>Білімділер ғана жеңеді!</h3>
+    <!-- Ойынды бастау -->
+    <button class="hotspot play"
+        onclick="startGame()"
+        aria-label="Ойынды бастау">
+    </button>
 
-        <p>
-            Қала тыныштығын сақтау үшін логикаңды қос.
-            Әр есеп — бір мүмкіндік, әр шешім — маңызды қадам.
-        </p>
+    <!-- Ойын ережесі -->
+    <button class="hotspot rules"
+        onclick="showRules()"
+        aria-label="Ойын ережесі">
+    </button>
 
-        <div class="buttons">
-            <button onclick="startGame()">ОЙЫНДЫ БАСТАУ →</button>
-            <button class="secondary" onclick="showRules()">ОЙЫН ЕРЕЖЕСІ</button>
-        </div>
+    <!-- Мұғалім панелі -->
+    <button class="hotspot teacher"
+        onclick="teacherPanel()"
+        aria-label="Мұғалім панелі">
+    </button>
 
-        <div id="message"></div>
-    </section>
-</main>
+</div>
 
-<footer>
-    <span>© 2026 MATHMAFIA</span>
-    <span>THINK SMART. PLAY FAIR.</span>
-</footer>
+<div id="gamePage" class="subpage">
+    <button onclick="goHome()">← Басты бет</button>
+    <h1 id="pageTitle"></h1>
+    <p id="pageText"></p>
+</div>
 
 <script src="app.js"></script>
+
 </body>
 </html>
