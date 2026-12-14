@@ -1,4 +1,23 @@
+// ===================================
+// SUPABASE БАЙЛАНЫСЫ
+// ===================================
+
+const SUPABASE_URL = "https://yoqwmeajegflijrmpppp.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_ZJKk17rJHnfK86yZhqJhPA_77u96qo7";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ===================================
+// САЙТТЫҢ НЕГІЗГІ КОДЫ
+// ===================================
+
 const gamePage = document.getElementById("gamePage");
+const pageTitle = document.getElementById("pageTitle");
+const pageText = document.getElementById("pageText");const gamePage = document.getElementById("gamePage");
 const pageTitle = document.getElementById("pageTitle");
 const pageText = document.getElementById("pageText");
 
