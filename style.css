@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b1b;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Негізгі экран */
+.game-screen {
+    position: relative;
+    width: 100%;
+    max-width: 1536px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Негізгі сурет */
+.background {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Көрінбейтін батырмалар */
+.hotspot {
+    position: absolute;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+    border-radius: 20px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hotspot:active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ОЙЫНДЫ БАСТАУ */
+.play {
+    left: 31%;
+    top: 61%;
+    width: 38%;
+    height: 17%;
+}
+
+/* ОЙЫН ЕРЕЖЕСІ */
+.rules {
+    left: 27%;
+    top: 79%;
+    width: 24%;
+    height: 13%;
+}
+
+/* МҰҒАЛІМ ПАНЕЛІ */
+.teacher {
+    left: 51%;
+    top: 79%;
+    width: 25%;
+    height: 13%;
+}
+
+/* ДЫБЫС */
+.sound {
+    right: 1%;
+    top: 1%;
+    width: 8%;
+    height: 11%;
+}
+
+/* Келесі беттер */
+.subpage {
+    display: none;
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+    background: #080d1b;
+}
+
+.subpage button {
+    padding: 12px 22px;
+    background: #e5b85c;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
