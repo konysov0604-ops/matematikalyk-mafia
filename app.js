@@ -17,8 +17,6 @@ const supabaseClient = window.supabase.createClient(
 
 const gamePage = document.getElementById("gamePage");
 const pageTitle = document.getElementById("pageTitle");
-const pageText = document.getElementById("pageText");const gamePage = document.getElementById("gamePage");
-const pageTitle = document.getElementById("pageTitle");
 const pageText = document.getElementById("pageText");
 
 function goHome() {
