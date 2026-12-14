@@ -73,20 +73,48 @@ function teacherPanel() {
     pageText.style.display = "none";
     gamePage.querySelector("button").style.display = "none";
 
-    const oldImage = document.getElementById("teacherImage");
-    if (oldImage) oldImage.remove();
+    const old = document.getElementById("teacherWrapper");
+    if (old) old.remove();
+
+    const wrapper = document.createElement("div");
+    wrapper.id = "teacherWrapper";
+    wrapper.style.position = "relative";
+    wrapper.style.width = "100%";
+    wrapper.style.maxWidth = "1600px";
+    wrapper.style.margin = "0 auto";
 
     const img = document.createElement("img");
-    img.id = "teacherImage";
     img.src = "BD228651-CA1A-46E3-BDCB-16FB03E182BF.png";
-    img.alt = "Мұғалім панелі";
     img.style.width = "100%";
-    img.style.maxWidth = "1600px";
     img.style.display = "block";
-    img.style.margin = "0 auto";
-    img.style.borderRadius = "12px";
 
-    gamePage.appendChild(img);
+    function addButton(left, top, width, height, action) {
+        const btn = document.createElement("button");
+        btn.style.position = "absolute";
+        btn.style.left = left;
+        btn.style.top = top;
+        btn.style.width = width;
+        btn.style.height = height;
+        btn.style.opacity = "0";
+        btn.style.cursor = "pointer";
+        btn.onclick = action;
+        wrapper.appendChild(btn);
+    }
+
+    addButton("2%", "37%", "25%", "14%", () => {
+        alert("Жаңа ойын бөлмесін ашу");
+    });
+
+    addButton("22%", "46%", "27%", "16%", () => {
+        alert("Ойын бастау");
+    });
+
+    addButton("50%", "46%", "27%", "16%", () => {
+        alert("Рөлдерді тарату");
+    });
+
+    wrapper.appendChild(img);
+    gamePage.appendChild(wrapper);
 }
     img.style.cursor = "pointer";
 
