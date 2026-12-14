@@ -88,7 +88,7 @@ function teacherPanel() {
 
     gamePage.appendChild(img);
 }
-
+    img.style.cursor = "pointer";
 
 function toggleSound() {
     alert("Дыбыс функциясын келесі кезеңде қосамыз.");
