@@ -85,7 +85,7 @@ function showRules() {
     wrapper.appendChild(homeButton);
     gamePage.appendChild(wrapper);
 }
-function teacherPanel() {
+async function teacherPanel() {
     openPage("МҰҒАЛІМ ПАНЕЛІ", "");
 
     pageTitle.style.display = "none";
@@ -107,8 +107,11 @@ function teacherPanel() {
     img.style.width = "100%";
     img.style.display = "block";
 
+    wrapper.appendChild(img);
+
     function addButton(left, top, width, height, action) {
         const btn = document.createElement("button");
+
         btn.style.position = "absolute";
         btn.style.left = left;
         btn.style.top = top;
@@ -116,26 +119,80 @@ function teacherPanel() {
         btn.style.height = height;
         btn.style.opacity = "0";
         btn.style.cursor = "pointer";
+        btn.style.zIndex = "10";
+
         btn.onclick = action;
+
         wrapper.appendChild(btn);
+        return btn;
     }
 
-    addButton("2%", "37%", "25%", "14%", () => {
-        alert("Жаңа ойын бөлмесін ашу");
-    });
+    // БӨЛМЕ АҚПАРАТЫ
+    const roomInfo = document.createElement("div");
+    roomInfo.style.position = "absolute";
+    roomInfo.style.top = "5%";
+    roomInfo.style.left = "5%";
+    roomInfo.style.zIndex = "20";
+    roomInfo.style.background = "#101a35";
+    roomInfo.style.color = "white";
+    roomInfo.style.padding = "15px";
+    roomInfo.style.borderRadius = "12px";
+    roomInfo.style.display = "none";
 
+    wrapper.appendChild(roomInfo);
+
+    // 1. ЖАҢА ОЙЫН БӨЛМЕСІН АШУ
+    const createButton = addButton(
+        "2%", "37%", "25%", "14%",
+        async () => {
+            createButton.disabled = true;
+
+            try {
+                roomInfo.style.display = "block";
+                roomInfo.textContent = "Бөлме құрылуда...";
+
+                const { data, error } =
+                    await supabaseClient.rpc("create_game_room");
+
+                if (error) throw error;
+
+                const room = Array.isArray(data) ? data[0] : data;
+
+                if (!room || !room.room_code) {
+                    throw new Error("Бөлме коды алынбады");
+                }
+
+                roomInfo.innerHTML = `
+                    <h3>Ойын бөлмесі ашылды!</h3>
+                    <p>Бөлме коды:</p>
+                    <h1 style="letter-spacing:5px">
+                        ${room.room_code}
+                    </h1>
+                    <p>Оқушылар осы код арқылы қосылады.</p>
+                `;
+
+            } catch (error) {
+                roomInfo.style.display = "block";
+                roomInfo.textContent =
+                    "Қате: " + error.message;
+            } finally {
+                createButton.disabled = false;
+            }
+        }
+    );
+
+    // 2. ОЙЫН БАСТАУ
     addButton("22%", "46%", "27%", "16%", () => {
-        alert("Ойын бастау");
+        alert("Ойын бастау функциясын келесі кезеңде қосамыз.");
     });
 
+    // 3. РӨЛДЕРДІ ТАРАТУ
     addButton("50%", "46%", "27%", "16%", () => {
-        alert("Рөлдерді тарату");
+        alert("Рөлдерді тарату функциясын келесі кезеңде қосамыз.");
     });
 
-    wrapper.appendChild(img);
     gamePage.appendChild(wrapper);
 }
-    img.style.cursor = "pointer";
 
 function toggleSound() {
     alert("Дыбыс функциясын келесі кезеңде қосамыз.");
