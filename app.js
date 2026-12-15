@@ -148,6 +148,28 @@ function startGame() {
     };
 
     wrapper.appendChild(joinButton);
+    // ТӨМЕНГІ МӘЗІР БАТЫРМАЛАРЫ
+
+function addMenuButton(left, width, action) {
+    const btn = document.createElement("button");
+
+    btn.style.position = "absolute";
+    btn.style.left = left;
+    btn.style.top = "71%";
+    btn.style.width = width;
+    btn.style.height = "29%";
+    btn.style.opacity = "0";
+    btn.style.zIndex = "20";
+    btn.style.cursor = "pointer";
+
+    btn.onclick = action;
+    wrapper.appendChild(btn);
+}
+
+addMenuButton("0%", "27%", goHome);
+addMenuButton("27%", "25%", showRules);
+addMenuButton("52%", "24%", showWinners);
+addMenuButton("76%", "24%", toggleSound);
     gamePage.appendChild(wrapper);
 }
 
