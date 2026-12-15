@@ -22,7 +22,6 @@ const pageText = document.getElementById("pageText");
 // ===================================
 // ҚОСЫМША БЕТТІ ТАЗАЛАУ
 // ===================================
-
 function clearExtraContent() {
     const oldRules = document.getElementById("rulesWrapper");
     if (oldRules) oldRules.remove();
