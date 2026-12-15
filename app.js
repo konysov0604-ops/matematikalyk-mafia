@@ -93,22 +93,27 @@ function startGame() {
     wrapper.appendChild(img);
 
     function addInput(id, top, placeholder) {
-        const input = document.createElement("input");
-        input.id = id;
-        input.placeholder = placeholder;
-        input.style.position = "absolute";
-        input.style.left = "23%";
-        input.style.top = top;
-        input.style.width = "54%";
-        input.style.height = "6%";
-        input.style.boxSizing = "border-box";
-        input.style.background = "transparent";
-        input.style.border = "none";
-        input.style.color = "white";
-        input.style.fontSize = "16px";
-        input.style.zIndex = "5";
-        wrapper.appendChild(input);
-    }
+    const input = document.createElement("input");
+
+    input.id = id;
+    input.placeholder = placeholder;
+
+    input.style.position = "absolute";
+    input.style.left = "33%";
+    input.style.top = top;
+    input.style.width = "44%";
+    input.style.height = "6%";
+    input.style.boxSizing = "border-box";
+    input.style.background = "#07152c";
+    input.style.border = "none";
+    input.style.outline = "none";
+    input.style.color = "white";
+    input.style.fontSize = "16px";
+    input.style.padding = "0 5px";
+    input.style.zIndex = "5";
+
+    wrapper.appendChild(input);
+}
 
     addInput("roomCodeInput", "45%", "6 таңбалы код");
     addInput("playerNameInput", "52.5%", "Есіміңді енгіз");
