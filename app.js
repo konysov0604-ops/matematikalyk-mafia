@@ -168,7 +168,9 @@ function addMenuButton(left, width, action) {
 
 addMenuButton("0%", "27%", goHome);
 addMenuButton("27%", "25%", showRules);
-addMenuButton("52%", "24%", showWinners);
+   addMenuButton("52%", "24%", function() {
+    alert("Жеңімпаздар бөлімі әзірге дайындалуда.");
+}); 
 addMenuButton("76%", "24%", toggleSound);
     gamePage.appendChild(wrapper);
 }
